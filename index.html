@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osobne bilješke — Firebase Auth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="card header">
+      <div>
+        <h1>Osobne bilješke</h1>
+        <p class="subtitle">Siguran prostor za tvoje bilješke (Firebase Auth + Firestore)</p>
+      </div>
+
+      <div id="user-panel" class="user-panel">
+        <div id="user-info" class="user-info">Niste prijavljeni.</div>
+        <div class="auth-actions">
+          <button id="google-btn" class="btn btn-primary" type="button">
+            Prijavi se putem Googlea
+          </button>
+          <button id="logout-btn" class="btn btn-danger" type="button" style="display: none;">
+            Odjava
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="status-msg" class="status-msg" role="status" aria-live="polite"></div>
+
+    <section id="guest-view" class="card">
+      <h2>Zaštićeni sadržaj</h2>
+      <p>
+        Prijavite se putem Google računa kako biste kreirali, pregledali i uređivali svoje osobne bilješke.
+      </p>
+    </section>
+
+    <main id="protected-view" class="protected-view" style="display: none;">
+      <section class="card">
+        <h2 id="form-heading">Nova bilješka</h2>
+        <form id="note-form" class="note-form">
+          <input id="note-title" type="text" placeholder="Naslov bilješke..." required />
+          <select id="note-category">
+            <option value="Općenito">Općenito</option>
+            <option value="Škola">Škola</option>
+            <option value="Ideje">Ideje</option>
+            <option value="Osobno">Osobno</option>
+          </select>
+          <textarea id="note-content" rows="4" placeholder="Napiši tekst bilješke..." required></textarea>
+          <div class="form-actions">
+            <button id="save-btn" type="submit" class="btn btn-primary">Spremi bilješku</button>
+            <button id="cancel-edit-btn" type="button" class="btn btn-secondary" style="display: none;">
+              Odustani
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="notes-header">
+          <h2>Moje bilješke</h2>
+          <input id="search-input" type="search" placeholder="Pretraži bilješke..." />
+        </div>
+        <div id="notes-grid" class="notes-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
