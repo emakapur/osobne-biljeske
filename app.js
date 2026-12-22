@@ -12,7 +12,6 @@ import {
   addDoc,
   query,
   where,
-  orderBy,
   onSnapshot,
   updateDoc,
   deleteDoc,
@@ -88,8 +87,8 @@ function renderNotes() {
   const term = searchInput.value.trim().toLowerCase();
   const filtered = allNotes.filter(
     (n) =>
-      n.title.toLowerCase().includes(term) ||
-      n.content.toLowerCase().includes(term) ||
+      (n.title || "").toLowerCase().includes(term) ||
+      (n.content || "").toLowerCase().includes(term) ||
       (n.category || "").toLowerCase().includes(term)
   );
 
@@ -110,8 +109,8 @@ function renderNotes() {
           <span class="note-badge">${escapeHtml(note.category || "Općenito")}</span>
           <span>${escapeHtml(formatDate(note.updatedAt || note.createdAt))}</span>
         </div>
-        <h3>${escapeHtml(note.title)}</h3>
-        <p class="note-text">${escapeHtml(note.content)}</p>
+        <h3>${escapeHtml(note.title || "")}</h3>
+        <p class="note-text">${escapeHtml(note.content || "")}</p>
       </div>
       <div class="note-actions">
         <button class="btn btn-secondary btn-small edit-btn" type="button">Uredi</button>
@@ -121,9 +120,9 @@ function renderNotes() {
 
     card.querySelector(".edit-btn").addEventListener("click", () => {
       editingNoteId = note.id;
-      noteTitle.value = note.title;
+      noteTitle.value = note.title || "";
       noteCategory.value = note.category || "Općenito";
-      noteContent.value = note.content;
+      noteContent.value = note.content || "";
       formHeading.textContent = "Uredi bilješku";
       saveBtn.textContent = "Spremi izmjene";
       cancelEditBtn.style.display = "inline-block";
@@ -212,11 +211,14 @@ function subscribeToUserNotes(uid) {
   unsubscribeNotes = onSnapshot(
     q,
     (snapshot) => {
-      allNotes = snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
+      setStatus("");
+      allNotes = snapshot.docs
+        .map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       renderNotes();
     },
     (err) => {
-      setStatus(`Firestore greška (provjeri pravila/indeks): ${err.message}`, true);
+      setStatus(`Firestore greška: ${err.code || ""} ${err.message}`, true);
     }
   );
 }
