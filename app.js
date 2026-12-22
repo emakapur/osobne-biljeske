@@ -206,8 +206,7 @@ onAuthStateChanged(auth, (user) => {
 function subscribeToUserNotes(uid) {
   const q = query(
     collection(db, "notes"),
-    where("uid", "==", uid),
-    orderBy("createdAt", "desc")
+    where("uid", "==", uid)
   );
 
   unsubscribeNotes = onSnapshot(
